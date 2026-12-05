@@ -38,7 +38,7 @@ class GoGoal(Node):
         self.pose = (p.x, p.y, yaw)
         
     def stop_turtlebot(self):
-        self.get_logger().info('stopping turtlebot')
+        self.get_logger().info('Stopping turtlebot.')
         self.publisher_.publish(Twist())
 
 
@@ -61,7 +61,7 @@ class GoGoal(Node):
             theta_e = wrap(self.goal_theta - yaw)
             if abs(theta_e) < 0.05:
                 self.done = True
-                self.get_logger().info('Goal reached')
+                self.get_logger().info('Goal pose reached.')
                 return
             cmd.angular.z = max(-1.0, min(1.0, 0.6 * theta_e))
 
@@ -81,6 +81,7 @@ def main(args=None):
         return 1
 
     node = GoGoal(goal_x, goal_y, goal_theta)
+    node.get_logger().info('Goal pose received.')
 
     try:
         while not node.done:

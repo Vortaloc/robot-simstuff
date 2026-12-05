@@ -38,7 +38,7 @@ class GoGoal(Node):
         self.pose = (p.x, p.y, yaw)
         
     def stop_turtlebot(self):
-        self.get_logger().info('stopping turtlebot')
+        self.get_logger().info('Stopping turtlebot.')
         self.publisher_.publish(Twist())
 
 
@@ -54,9 +54,10 @@ class GoGoal(Node):
         if dist < 0.05:
             if self.idx == self.last_idx:
                 self.done = True
-                self.get_logger().info('Path complete')
+                self.get_logger().info('Path complete.')
                 return
             self.idx += 1
+            self.get_logger().info(f'Point #{self.idx} reached.')
         
         heading_e = wrap(math.atan2(dy, dx) - yaw)
         cmd = Twist()
@@ -80,6 +81,7 @@ def main(args=None):
         return 1
     path = list(zip(values[0::2], values[1::2]))
     node = GoGoal(path)
+    node.get_logger().info('Goal path received.')
 
     try:
         while not node.done:

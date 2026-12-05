@@ -51,7 +51,7 @@ class GoGoal(Node):
         self.pose = (p.x, p.y, yaw)
         
     def stop_turtlebot(self):
-        self.get_logger().info('stopping turtlebot')
+        self.get_logger().info('Stopping turtlebot.')
         self.publisher_.publish(Twist())
 
 
@@ -67,7 +67,7 @@ class GoGoal(Node):
         if dist < 0.1:
             if self.idx == self.last_idx:
                 self.done = True
-                self.get_logger().info('Path complete')
+                self.get_logger().info('Shape complete.')
                 return
             self.idx += 1
         
@@ -95,6 +95,7 @@ def main(args=None):
         rclpy.try_shutdown()
         return 1
     node = GoGoal(path)
+    node.get_logger().info('Goal shape received.')
 
     try:
         while not node.done:

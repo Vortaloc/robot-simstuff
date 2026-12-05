@@ -38,7 +38,7 @@ class GoGoal(Node):
         self.pose = (p.x, p.y, yaw)
         
     def stop_turtlebot(self):
-        self.get_logger().info('stopping turtlebot')
+        self.get_logger().info('Stopping turtlebot.')
         self.publisher_.publish(Twist())
 
 
@@ -57,7 +57,7 @@ class GoGoal(Node):
 
         if dist < 0.05:
             self.done = True
-            self.get_logger().info('Goal reached')
+            self.get_logger().info('Goal point reached.')
             return
         
         heading_e = wrap(math.atan2(dy, dx) - yaw)
@@ -82,6 +82,7 @@ def main(args=None):
         return 1
 
     node = GoGoal(goal_x, goal_y)
+    node.get_logger().info('Goal point received.')
 
     try:
         while not node.done:
