@@ -30,3 +30,13 @@ python3 ros2_gopath.py -1.5 -1.5 1.5 -1.5 1.5 1.5 -1.5 1.5 -1.5 -1.5
 
 Snake:
 python3 ros2_gopath.py -1.5 -1.5 -0.5 -1.5 -0.5 1.5 0.5 1.5 0.5 -1.5 1.5 -1.5 1.5 -0.5 -1.5 -0.5 -1.5 0.5 1.5 0.5 1.5 1.5 -1.5 1.5 -1.5 -1.5
+
+Empty world for more complex shapes:
+ros2 launch turtlebot3_gazebo empty_world.launch.py
+
+Follow a path defined by shape (ellipse, sine):
+Sine wave:
+python3 ros2_goshape.py sine
+
+Ellipse:
+python3 ros2_goshape.py ellipse
