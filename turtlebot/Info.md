@@ -1,0 +1,32 @@
+## Turtlesim
+
+Command for moving in a circle:
+ros2 topic pub /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: -0.5, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.5}}"
+
+Commands for moving a square pattern:
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}" && \
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: 2.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}" && \
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: -2.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}" && \
+ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: -2.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
+
+## Turtlebot control
+
+Define robot:
+export TURTLEBOT3_MODEL=waffle_pi
+
+Launch simulation: 
+ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
+
+
+Go to point (x, y) from robot's current location:
+python3 ros2_gopoint.py [x] [y]
+
+Go to world pose (x, y, theta):
+python3 ros2_gopose.py [x] [y] [theta]
+
+Follow a path ((x1, y1), (x2, y2), ... , (x1, y1)):
+Square:
+python3 ros2_gopath.py -1.5 -1.5 1.5 -1.5 1.5 1.5 -1.5 1.5 -1.5 -1.5
+
+Snake:
+python3 ros2_gopath.py -1.5 -1.5 -0.5 -1.5 -0.5 1.5 0.5 1.5 0.5 -1.5 1.5 -1.5 1.5 -0.5 -1.5 -0.5 -1.5 0.5 1.5 0.5 1.5 1.5 -1.5 1.5 -1.5 -1.5
