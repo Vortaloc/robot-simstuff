@@ -6,6 +6,7 @@ from rclpy.signals import SignalHandlerOptions
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from std_msgs.msg import Float64
 
 '''
 Simple P (proportional) controller.
@@ -22,6 +23,8 @@ class GoGoal(Node):
         super().__init__('Go2Goal')
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
         self.subscriber = self.create_subscription(Odometry, '/odom', self.odom_callback, 10)
+        self.publisher2_ = self.create_publisher(Float64, '/errors/distance', 10)
+        self.publisher3_ = self.create_publisher(Float64, '/errors/heading', 10)
         self.create_timer(0.1, self.controller)
 
         self.goal_x = goal_x
@@ -49,8 +52,9 @@ class GoGoal(Node):
         x, y, yaw = self.pose
         dx, dy = self.goal_x - x, self.goal_y - y
         dist = math.hypot(dx, dy)
-        cmd = Twist()
+        self.publisher2_.publish(Float64(data=dist)) # Publish distance error to topi .
 
+        cmd = Twist()
         if dist > 0.05:
             heading_e = wrap(math.atan2(dy, dx) - yaw)
             cmd.angular.z = max(-1.0, min(1.0, 0.6 * heading_e))
@@ -59,6 +63,7 @@ class GoGoal(Node):
 
         else:
             theta_e = wrap(self.goal_theta - yaw)
+            self.publisher3_.publish(Float64(data=theta_e)) # Publish goal heading error to topic.
             if abs(theta_e) < 0.05:
                 self.done = True
                 self.get_logger().info('Goal pose reached.')

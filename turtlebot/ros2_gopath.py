@@ -6,6 +6,7 @@ from rclpy.signals import SignalHandlerOptions
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from std_msgs.msg import Float64
 
 '''
 Simple P (proportional) controller.
@@ -22,6 +23,7 @@ class GoGoal(Node):
         super().__init__('Go2Goal')
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
         self.subscriber = self.create_subscription(Odometry, '/odom', self.odom_callback, 10)
+        self.publisher2_ = self.create_publisher(Float64, '/errors/distance', 10)
         self.create_timer(0.1, self.controller)
 
         self.path = path
@@ -50,6 +52,7 @@ class GoGoal(Node):
         goal_x, goal_y = self.path[self.idx]
         dx, dy = goal_x - x, goal_y - y
         dist = math.hypot(dx, dy)
+        self.publisher2_.publish(Float64(data=dist)) # Publish distance error to topic.
 
         if dist < 0.05:
             if self.idx == self.last_idx:

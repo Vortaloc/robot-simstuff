@@ -39,3 +39,25 @@ python3 ros2_goshape.py sine
 
 Ellipse:
 python3 ros2_goshape.py ellipse
+
+
+
+## Controller evaluation
+
+Two rosbags:
+Topics /odom /cmd_vel /clock /errors/distance recorded in rosbag sine_path when robot set to follow a sine wave path.
+Topics /odom /cmd_vel /clock /errors/distance /errors/heading recorded in rosbag move_to_pose when robot set to 4 different poses.
+
+Visualizing robot's position:
+ros2 run rqt_plot rqt_plot /odom/pose/pose/position/y
+
+Visualizing velocity comamnds:
+ros2 run rqt_plot rqt_plot /cmd_vel/linear/x /cmd_vel/angular/z
+
+Visualizing robot's velocities:
+ros2 run rqt_plot rqt_plot /odom/twist/twist/linear/x /odom/twist/twist/angular/z
+
+Visualizing distance error:
+ros2 run rqt_plot rqt_plot /errors/distance/data /errors/heading/data
+
+Plots are saved from visualizations to plots folder, errors.svg are from move_to_pose while others are from sine_path rosbag.
