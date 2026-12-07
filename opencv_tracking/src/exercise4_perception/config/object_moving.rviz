@@ -1,0 +1,92 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Plane: XY
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: World-frame scene (stride 8)
+      Decay Time: 1
+      Color Transformer: RGB8
+      Position Transformer: XYZ
+      Size (Pixels): 2
+      Style: Points
+      Topic:
+        Depth: 5
+        Reliability Policy: Reliable
+        Value: /scan_object_visualizer2/scene_cloud
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Colored-object masks (stride 3)
+      Decay Time: 2
+      Color Transformer: RGB8
+      Position Transformer: XYZ
+      Size (Pixels): 4
+      Style: Points
+      Topic:
+        Depth: 5
+        Reliability Policy: Reliable
+        Value: /scan_object_visualizer2/masked_cloud
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Lime boxes and colored tracks
+      Topic:
+        Depth: 2
+        Reliability Policy: Reliable
+        Value: /scan_object_visualizer2/markers
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: SimpleBlob dotted rings (magenta)
+      Topic:
+        Depth: 2
+        Reliability Policy: Reliable
+        Value: /scan_object_visualizer2/blob_markers
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: RGB overlay - boxes, IDs and blobs
+      Topic:
+        Depth: 2
+        Reliability Policy: Reliable
+        Value: /scan_object_visualizer2/overlay_image
+  Enabled: true
+  Global Options:
+    Background Color: 38; 38; 38
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.5
+      Focal Point:
+        X: 0.0
+        Y: 0.0
+        Z: 0.4
+      Pitch: 0.55
+      Target Frame: odom
+      Yaw: 0.8
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1000
+  Hide Left Dock: false
+  Hide Right Dock: true
+  RGB overlay - boxes, IDs and blobs:
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd00000002000000000000012c000003d7fc0200000001fc00000011000003d70000003801000020fa000000000200000002fb000000100044006900730070006c0061007900730100000000ffffffff0000001700fffffffb0000000a005600690065007700730100000000ffffffff0000001700ffffff00000003000004aa000001e0fc0100000001fb000000440052004700420020006f007600650072006c006100790020002d00200062006f007800650073002c002000490044007300200061006e006400200062006c006f006200730100000132000004aa0000003e00ffffff000004aa000001f100000004000000040000000100000002fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Views:
+    collapsed: true
+  Width: 1500
+  X: 40
+  Y: 40

@@ -8,3 +8,7 @@ Add moving object tracking rosbag path to EXERCISE4_BAG_PATH2 to activate_worksp
 
 Run moving object tracking with:
 ros2 launch exercise4_perception object_moving.launch.py   "bag_path:=${EXERCISE4_BAG_PATH2}"   algorithm_module:=workspace.scan_algorithms
+
+
+# License
+Files originally from KulunuOS. Source: https://github.com/KulunuOS/detect-and-track under Apache Liense 2.0.
