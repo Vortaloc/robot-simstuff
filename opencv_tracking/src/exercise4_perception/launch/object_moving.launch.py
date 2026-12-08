@@ -20,13 +20,13 @@ def generate_launch_description():
             description="RViz configuration; defaults to the packaged two-row layout",
         ),
         DeclareLaunchArgument("loop", default_value="true"),
-        DeclareLaunchArgument("rate_hz", default_value="6.0"),
+        DeclareLaunchArgument("rate_hz", default_value="15.0"),
         DeclareLaunchArgument("scene_stride", default_value="8"),
         DeclareLaunchArgument("mask_stride", default_value="3"),
         Node(
             package="exercise4_perception",
-            executable="scan_object_visualizer2",
-            name="scan_object_visualizer2",
+            executable="moving_object_visualizer",
+            name="moving_object_visualizer",
             output="screen",
             parameters=[{
                 "bag_path": LaunchConfiguration("bag_path"),

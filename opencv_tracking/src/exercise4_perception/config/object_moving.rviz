@@ -12,7 +12,7 @@ Visualization Manager:
       Plane: XY
     - Class: rviz_default_plugins/PointCloud2
       Enabled: true
-      Name: World-frame scene (stride 8)
+      Name: Camera-frame scene (stride 8)
       Decay Time: 1
       Color Transformer: RGB8
       Position Transformer: XYZ
@@ -21,7 +21,7 @@ Visualization Manager:
       Topic:
         Depth: 5
         Reliability Policy: Reliable
-        Value: /scan_object_visualizer2/scene_cloud
+        Value: /moving_object_visualizer/scene_cloud
     - Class: rviz_default_plugins/PointCloud2
       Enabled: true
       Name: Colored-object masks (stride 3)
@@ -33,28 +33,21 @@ Visualization Manager:
       Topic:
         Depth: 5
         Reliability Policy: Reliable
-        Value: /scan_object_visualizer2/masked_cloud
+        Value: /moving_object_visualizer/masked_cloud
     - Class: rviz_default_plugins/MarkerArray
       Enabled: true
-      Name: Lime boxes and colored tracks
+      Name: Cyan boxes and colored tracks
       Topic:
         Depth: 2
         Reliability Policy: Reliable
-        Value: /scan_object_visualizer2/markers
-    - Class: rviz_default_plugins/MarkerArray
-      Enabled: true
-      Name: SimpleBlob dotted rings (magenta)
-      Topic:
-        Depth: 2
-        Reliability Policy: Reliable
-        Value: /scan_object_visualizer2/blob_markers
+        Value: /moving_object_visualizer/markers
     - Class: rviz_default_plugins/Image
       Enabled: true
-      Name: RGB overlay - boxes, IDs and blobs
+      Name: RGB overlay - boxes and IDs
       Topic:
         Depth: 2
         Reliability Policy: Reliable
-        Value: /scan_object_visualizer2/overlay_image
+        Value: /moving_object_visualizer/overlay_image
   Enabled: true
   Global Options:
     Background Color: 38; 38; 38
@@ -73,9 +66,10 @@ Visualization Manager:
         X: 0.0
         Y: 0.0
         Z: 0.4
-      Pitch: 0.55
+      Pitch: 0
       Target Frame: odom
-      Yaw: 0.8
+      Yaw: 0
+      Roll: 2
 Window Geometry:
   Displays:
     collapsed: false
