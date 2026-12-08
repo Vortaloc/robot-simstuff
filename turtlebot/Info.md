@@ -17,8 +17,8 @@ export TURTLEBOT3_MODEL=waffle_pi
 Launch simulation: 
 ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
 
-Go to point (x, y) from robot's current location:
-python3 ros2_gopoint.py [x] [y]
+Go to world point (x, y).
+python3 ros2_gopose.py [x] [y]
 
 Go to world pose (x, y, theta):
 python3 ros2_gopose.py [x] [y] [theta]
