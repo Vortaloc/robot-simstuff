@@ -41,7 +41,7 @@ class MovingObjectVisualizer(Node):
         self.declare_parameter("mask_stride", 3)
         self.declare_parameter("max_depth", 0.8)
         self.declare_parameter("min_area", 1800)
-        self.declare_parameter("track_distance", 0.03)
+        self.declare_parameter("track_distance", 0.07)
 
         bag_path = str(self.get_parameter("bag_path").value).strip()
         self.bag_path = Path(bag_path).expanduser()
