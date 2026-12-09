@@ -157,7 +157,7 @@ class MovingObjectVisualizer(Node):
 
         header = Header(stamp=self.get_clock().now().to_msg(), frame_id=self.cam_frame)
         scene_world, scene_u, scene_v = self.project(
-            depth, stride=self.mask_stride, mask=mask
+            depth, stride=self.scene_stride
             )
         scene_rgb = color[scene_v, scene_u, ::-1]
         self.scene_cloud_pub.publish(cloud_message(header, scene_world, scene_rgb))
